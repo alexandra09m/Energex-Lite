@@ -1,0 +1,28 @@
+package marketdata;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+public final class ImbalancePricePoint extends Point {
+    // positive imbalance price
+    private Double positiveImbalancePrice;
+
+    // negative imbalance price
+    private Double negativeImbalancePrice;
+
+    ImbalancePricePoint(int intervalIndex, Double positiveImbalancePrice, Double negativeImbalancePrice) {
+        super(intervalIndex);
+        this.positiveImbalancePrice = positiveImbalancePrice;
+        this.negativeImbalancePrice = negativeImbalancePrice;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        if (positiveImbalancePrice != null && negativeImbalancePrice != null)
+            return false;
+        else
+            return true;
+    }
+}
