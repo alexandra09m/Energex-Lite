@@ -25,4 +25,24 @@ public final class ImbalancePricePoint extends Point {
         else
             return true;
     }
+
+    @Override
+    public String validate(Point previous) {
+        if (positiveImbalancePrice == null)
+            return "PositiveImbalancePrice is null; interval skipped.";
+
+        if (positiveImbalancePrice > 15000)
+            return "PositiveImbalancePrice " + positiveImbalancePrice + " exceeds the maximum " +
+                    "allowed value 15000 EUR/MWh; interval skipped.";
+
+        if (negativeImbalancePrice == null)
+            return "NegativeImbalancePrice is null; interval skipped.";
+
+        if (negativeImbalancePrice > 15000)
+            return "NegativeImbalancePrice " + negativeImbalancePrice + " exceeds the maximum " +
+                    "allowed value 15000 EUR/MWh; interval skipped.";
+
+        // valid point
+        return null;
+    }
 }

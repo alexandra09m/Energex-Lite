@@ -25,4 +25,24 @@ public final class ImbalancePriceVolume extends Point {
         else
             return true;
     }
+
+    @Override
+    public String validate(Point previous) {
+        if (positiveImbalanceVol == null)
+            return "PositiveImbalanceVol is null; interval skipped.";
+
+        if (positiveImbalanceVol < 0)
+            return "PositiveImbalanceVol " + positiveImbalanceVol + " is below the minimum " +
+                    "allowed value 0; interval skipped.";
+
+        if (negativeImbalanceVol == null)
+            return "NegativeImbalanceVol is null; interval skipped.";
+
+        if (negativeImbalanceVol < 0)
+            return "NegativeImbalanceVol " + negativeImbalanceVol + " is below the minimum " +
+                    "allowed value 0; interval skipped.";
+
+        // valid point
+        return null;
+    }
 }

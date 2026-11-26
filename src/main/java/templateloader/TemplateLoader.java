@@ -6,9 +6,9 @@ import lombok.NoArgsConstructor;
 import marketdata.DataType;
 import marketdata.DailyDocument;
 import marketdata.Point;
-import marketdata.DamPricePoint;
+import marketdata.DamPrice;
 import marketdata.DamPricePrediction;
-import marketdata.GridLoadPoint;
+import marketdata.GridLoad;
 import marketdata.GridLoadPrediction;
 import marketdata.ImbalancePricePoint;
 import marketdata.ImbalancePriceVolume;
@@ -58,9 +58,9 @@ public final class TemplateLoader {
 
     private Point createEmptyPoint(DataType type, int intervalIndex) {
         Point point = switch (type) {
-            case DAM_PRICE -> new DamPricePoint();
+            case DAM_PRICE -> new DamPrice();
             case DAM_PRICE_PREDICTION -> new DamPricePrediction();
-            case GRID_LOAD -> new GridLoadPoint();
+            case GRID_LOAD -> new GridLoad();
             case GRID_LOAD_PREDICTION -> new GridLoadPrediction();
             case IMBALANCE_PRICE -> new ImbalancePricePoint();
             case IMBALANCE_VOLUME -> new ImbalancePriceVolume();

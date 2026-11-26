@@ -1,5 +1,6 @@
 package marketdata;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -10,6 +11,7 @@ public final class GridLoadPrediction extends Point {
     private Double quantity;
 
     // mandatory power reserved for interval
+    @JsonIgnore
     private Double reserveRequiredMwh;
 
     GridLoadPrediction(int intervalIndex, Double quantity, Double reserveRequiredMwh) {
@@ -24,5 +26,25 @@ public final class GridLoadPrediction extends Point {
             return false;
         else
             return true;
+    }
+
+    @Override
+    public String validate(Point previous) {
+        if (quantity == null)
+            return "Quantity is null; interval skipped.";
+
+        if (quantity < 0)
+            return "Quantity " + quantity + " is below the minimum allowed value 0; interval " +
+                    "skipped.";
+
+        if (reserveRequiredMwh == null)
+            return "ReservesRequiredMW is null; interval skipped.";
+
+        if (reserveRequiredMwh <= 0)
+            return "ReservesRequiredMW " + reserveRequiredMwh + " is not positive; interval " +
+                    "skipped.";
+
+        // valid point
+        return null;
     }
 }

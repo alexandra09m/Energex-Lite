@@ -30,4 +30,16 @@ public class DailyDocument {
         int intervalIndex = point.getIntervalIndex() - 1;
         points.set(intervalIndex, point);
     }
+
+    public Point findPreviousValid(int intervalIndex) {
+        for (int i = intervalIndex - 2; i >= 0; i--) {
+            Point point = points.get(i);
+
+            if (point.isEmpty() == false) {
+                return point;
+            }
+        }
+
+        return null;
+    }
 }
