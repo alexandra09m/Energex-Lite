@@ -45,4 +45,9 @@ public final class DamPricePrediction extends Point {
         // valid point
         return null;
     }
+
+    @Override
+    public Point toEmpty() {
+        return new DamPricePrediction(getIntervalIndex(), null, null);
+    }
 }

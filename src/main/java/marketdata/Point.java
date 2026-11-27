@@ -13,10 +13,6 @@ import lombok.AllArgsConstructor;
 public abstract class Point {
     private int intervalIndex;
 
-    public String getInterval() {
-        return getIntervalFromIndex(intervalIndex);
-    }
-
     // return true if no value has been stored in this point(as null)
     // otherwise false
     @JsonIgnore
@@ -24,6 +20,13 @@ public abstract class Point {
 
     // returns null if point is valid, otherwise a specific warning
     public abstract String validate(Point previous);
+
+    // returns an empty point instance of the same type
+    public abstract Point toEmpty();
+
+    public String getInterval() {
+        return getIntervalFromIndex(intervalIndex);
+    }
 
     public static int getIndexFromString(String str) {
         int hour = Integer.parseInt(str.substring(0, 2));

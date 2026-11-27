@@ -47,4 +47,10 @@ public final class GridLoad extends Point {
         // valid point
         return null;
     }
+
+
+    @Override
+    public Point toEmpty() {
+        return new GridLoad(getIntervalIndex(), null, null);
+    }
 }

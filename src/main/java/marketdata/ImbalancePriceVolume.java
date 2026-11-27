@@ -45,4 +45,10 @@ public final class ImbalancePriceVolume extends Point {
         // valid point
         return null;
     }
+
+
+    @Override
+    public Point toEmpty() {
+        return new ImbalancePriceVolume(getIntervalIndex(), null, null);
+    }
 }

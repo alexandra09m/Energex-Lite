@@ -50,6 +50,8 @@ public class Import implements Command {
             if (message == null) {
                 document.setPoint(point);
             } else {
+                document.setPoint(point.toEmpty());
+
                 IngestWarningOutput warning = new IngestWarningOutput(in.getCommand(),
                         in.getTimestamp(), "WARNING", data.id(), data.date(), point.getInterval(),
                         point.getIntervalIndex(), message);

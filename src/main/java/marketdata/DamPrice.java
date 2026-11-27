@@ -34,4 +34,9 @@ public final class DamPrice extends Point {
         // valid point
         return null;
     }
+
+    @Override
+    public Point toEmpty() {
+        return new DamPrice(getIntervalIndex(), null);
+    }
 }

@@ -47,4 +47,10 @@ public final class GridLoadPrediction extends Point {
         // valid point
         return null;
     }
+
+
+    @Override
+    public Point toEmpty() {
+        return new GridLoadPrediction(getIntervalIndex(), null, null);
+    }
 }

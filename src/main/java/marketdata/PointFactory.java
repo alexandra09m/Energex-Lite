@@ -27,7 +27,7 @@ public class PointFactory {
             }
 
             case IMBALANCE_PRICE:
-                return new ImbalancePricePoint(interval, in.positiveImbalancePrice(),
+                return new ImbalancePrice(interval, in.positiveImbalancePrice(),
                         in.negativeImbalancePrice());
 
             case IMBALANCE_VOLUME:
