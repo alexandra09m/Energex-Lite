@@ -19,7 +19,7 @@ public enum DataType {
     private final String quantityMeasureUnit;
 
     // static in order to get it without creating it beforehand
-    public static DataType getType(String str) {
+    public static DataType getType(final String str) {
         for (DataType type: DataType.values()) {
             if (type.jsonName.equalsIgnoreCase(str)) {
                 return type;

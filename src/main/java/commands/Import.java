@@ -16,16 +16,18 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-public class Import implements Command {
+public final class Import implements Command {
 
     @Override
-    public void executeCommand(SimulationClock clock, CommandInput in, MarketDataRepository repo,
-                               ArrayNode out) throws IOException {
+    public void executeCommand(final SimulationClock clock, final CommandInput in,
+                               final MarketDataRepository repo, final ArrayNode out)
+            throws IOException {
+
         // update clock
         clock.advanceClock(in.getTimestamp());
 
         // if ingestion is inactive, it doesn't store new data in repo
-        if (clock.isIngestion() == false) {
+        if (!clock.isIngestion()) {
             return;
         }
 

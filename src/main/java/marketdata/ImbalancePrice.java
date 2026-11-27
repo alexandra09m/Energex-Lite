@@ -12,7 +12,9 @@ public final class ImbalancePrice extends Point {
     // negative imbalance price
     private Double negativeImbalancePrice;
 
-    ImbalancePrice(int intervalIndex, Double positiveImbalancePrice, Double negativeImbalancePrice) {
+    ImbalancePrice(final int intervalIndex, final Double positiveImbalancePrice,
+                   final Double negativeImbalancePrice) {
+
         super(intervalIndex);
         this.positiveImbalancePrice = positiveImbalancePrice;
         this.negativeImbalancePrice = negativeImbalancePrice;
@@ -20,32 +22,33 @@ public final class ImbalancePrice extends Point {
 
     @Override
     public boolean isEmpty() {
-        if (positiveImbalancePrice != null && negativeImbalancePrice != null)
-            return false;
-        else
-            return true;
+        return positiveImbalancePrice == null || negativeImbalancePrice == null;
     }
 
     @Override
-    public String validate(Point previous) {
-        if (positiveImbalancePrice == null)
+    public String validate(final Point previous) {
+        if (positiveImbalancePrice == null) {
             return "PositiveImbalancePrice is null; interval skipped.";
+        }
 
-        if (Math.abs(positiveImbalancePrice) > 15000)
-            return "PositiveImbalancePrice " + positiveImbalancePrice + " exceeds the maximum " +
-                    "allowed value 15000 EUR/MWh; interval skipped.";
+        final double limit = 15000;
+        if (Math.abs(positiveImbalancePrice) > limit) {
+            return "PositiveImbalancePrice " + positiveImbalancePrice + " exceeds the maximum "
+                    + "allowed value 15000 EUR/MWh; interval skipped.";
+        }
 
-        if (negativeImbalancePrice == null)
+        if (negativeImbalancePrice == null) {
             return "NegativeImbalancePrice is null; interval skipped.";
+        }
 
-        if (Math.abs(negativeImbalancePrice) > 15000)
-            return "NegativeImbalancePrice " + negativeImbalancePrice + " exceeds the maximum " +
-                    "allowed value 15000 EUR/MWh; interval skipped.";
+        if (Math.abs(negativeImbalancePrice) > limit) {
+            return "NegativeImbalancePrice " + negativeImbalancePrice + " exceeds the maximum "
+                    + "allowed value 15000 EUR/MWh; interval skipped.";
+        }
 
         // valid point
         return null;
     }
-
 
     @Override
     public Point toEmpty() {

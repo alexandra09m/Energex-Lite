@@ -10,8 +10,8 @@ public class ErrorOutput extends BaseOutput {
     private String to;
     private String message;
 
-    public ErrorOutput(String command, String timestamp, String status, String from, String to,
-                       String message) {
+    public ErrorOutput(final String command, final String timestamp, final String status,
+                       final String from, final String to, final String message) {
         super(command, timestamp, status);
 
         this.from = from;

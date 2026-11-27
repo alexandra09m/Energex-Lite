@@ -13,8 +13,8 @@ public class GetWarningOutput extends BaseOutput {
     private List<DayDataOutput> data = null;
     private String message;
 
-    public GetWarningOutput(String command, String timestamp, String status, String from,
-                            String to, String message) {
+    public GetWarningOutput(final String command, final String timestamp, final String status,
+                            final String from, final String to, final String message) {
         super(command, timestamp, status);
 
         this.from = from;

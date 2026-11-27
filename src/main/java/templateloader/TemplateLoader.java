@@ -10,8 +10,8 @@ import marketdata.DamPrice;
 import marketdata.DamPricePrediction;
 import marketdata.GridLoad;
 import marketdata.GridLoadPrediction;
-import marketdata.ImbalancePricePoint;
-import marketdata.ImbalancePriceVolume;
+import marketdata.ImbalancePrice;
+import marketdata.ImbalanceVolume;
 
 import java.io.File;
 import java.io.IOException;
@@ -26,14 +26,17 @@ import java.util.List;
 @NoArgsConstructor
 public final class TemplateLoader {
 
-    public DailyDocument loadTemplate(DataType type, LocalDate date) throws IOException {
+    public DailyDocument loadTemplate(final DataType type, final LocalDate date)
+            throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         File file = new File("./template/" + type.getJsonName() + ".json");
         DailyDocument document = mapper.readValue(file, DailyDocument.class);
         document.setDataType(type);
 
+        final int pointsInADay = 96;
+
         List<Point> points = new ArrayList<>();
-        for (int i = 1; i <= 96; i++) {
+        for (int i = 1; i <= pointsInADay; i++) {
             points.add(createEmptyPoint(type, i));
         }
 
@@ -56,14 +59,14 @@ public final class TemplateLoader {
         return document;
     }
 
-    private Point createEmptyPoint(DataType type, int intervalIndex) {
+    private Point createEmptyPoint(final DataType type, final int intervalIndex) {
         Point point = switch (type) {
             case DAM_PRICE -> new DamPrice();
             case DAM_PRICE_PREDICTION -> new DamPricePrediction();
             case GRID_LOAD -> new GridLoad();
             case GRID_LOAD_PREDICTION -> new GridLoadPrediction();
-            case IMBALANCE_PRICE -> new ImbalancePricePoint();
-            case IMBALANCE_VOLUME -> new ImbalancePriceVolume();
+            case IMBALANCE_PRICE -> new ImbalancePrice();
+            case IMBALANCE_VOLUME -> new ImbalanceVolume();
             default -> throw new IllegalArgumentException("Wrong type: " + type);
         };
 

@@ -14,7 +14,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class DailyDocument {
+public final class DailyDocument {
     private DataType dataType;
     private String biddingZoneDomain;
     private String periodStart;
@@ -26,16 +26,16 @@ public class DailyDocument {
     private List<Point> points;
 
     // sets point in List (ordered by index)
-    public void setPoint(Point point) {
+    public void setPoint(final Point point) {
         int intervalIndex = point.getIntervalIndex() - 1;
         points.set(intervalIndex, point);
     }
 
-    public Point findPreviousValid(int intervalIndex) {
+    public Point findPreviousValid(final int intervalIndex) {
         for (int i = intervalIndex - 2; i >= 0; i--) {
             Point point = points.get(i);
 
-            if (point.isEmpty() == false) {
+            if (!point.isEmpty()) {
                 return point;
             }
         }

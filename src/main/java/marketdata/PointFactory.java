@@ -1,14 +1,12 @@
 package marketdata;
 
 import fileio.MarketDataInput;
-import lombok.NoArgsConstructor;
 
-@NoArgsConstructor
 public class PointFactory {
-    public static Point createFromInput(DataType type, MarketDataInput in) {
+    public static Point createFromInput(final DataType type, final MarketDataInput in) {
         int interval = Point.getIndexFromString(in.interval());
 
-        switch(type) {
+        switch (type) {
             case DAM_PRICE:
                 return new DamPrice(interval, in.priceAmount());
 
@@ -31,7 +29,7 @@ public class PointFactory {
                         in.negativeImbalancePrice());
 
             case IMBALANCE_VOLUME:
-                return new ImbalancePriceVolume(interval, in.positiveImbalanceVol(),
+                return new ImbalanceVolume(interval, in.positiveImbalanceVol(),
                         in.negativeImbalanceVol());
 
             default:

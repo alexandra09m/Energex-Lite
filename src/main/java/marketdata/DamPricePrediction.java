@@ -12,7 +12,9 @@ public final class DamPricePrediction extends Point {
     // probability of price spike in interval
     private Double spikeProbability;
 
-    public DamPricePrediction(int intervalIndex, Double predictedPriceEurMwh, Double spikeProbability) {
+    public DamPricePrediction(final int intervalIndex, final Double predictedPriceEurMwh,
+                              final Double spikeProbability) {
+
         super(intervalIndex);
         this.predictedPriceEurMwh = predictedPriceEurMwh;
         this.spikeProbability = spikeProbability;
@@ -20,27 +22,32 @@ public final class DamPricePrediction extends Point {
 
     @Override
     public boolean isEmpty() {
-        if (predictedPriceEurMwh != null && spikeProbability != null)
-            return false;
-        else
-            return true;
+        return predictedPriceEurMwh == null || spikeProbability == null;
     }
 
     @Override
-    public String validate(Point previous) {
-        if (predictedPriceEurMwh == null)
+    public String validate(final Point previous) {
+        if (predictedPriceEurMwh == null) {
             return "PredictedPriceEurMwh is null; interval skipped.";
+        }
 
-        if (predictedPriceEurMwh < -500 || predictedPriceEurMwh > 4000)
-            return "PredictedPriceEurMwh " + predictedPriceEurMwh + " is outside the market " +
-                    "range [-500, 4000] EUR/MWh; interval skipped.";
+        final double leftLimitPrice = -500D;
+        final double rightLimitPrice = 4000D;
+        if (predictedPriceEurMwh < leftLimitPrice || predictedPriceEurMwh > rightLimitPrice) {
+            return "PredictedPriceEurMwh " + predictedPriceEurMwh + " is outside the market "
+                    + "range [-500, 4000] EUR/MWh; interval skipped.";
+        }
 
-        if (spikeProbability == null)
+        if (spikeProbability == null) {
             return "SpikeProbability is null; interval skipped.";
+        }
 
-        if (spikeProbability < 0.0 || spikeProbability > 1.0)
-            return "SpikeProbability " + spikeProbability + " is outside the valid range " +
-                    "[0.0, 1.0]; interval skipped.";
+        final double leftLimitSpike = 0.0;
+        final double rightLimitSpike = 1.0;
+        if (spikeProbability < leftLimitSpike || spikeProbability > rightLimitSpike) {
+            return "SpikeProbability " + spikeProbability + " is outside the valid range "
+                    + "[0.0, 1.0]; interval skipped.";
+        }
 
         // valid point
         return null;

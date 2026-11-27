@@ -16,9 +16,12 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-public class Patch implements Command {
+public final class Patch implements Command {
     @Override
-    public void executeCommand(SimulationClock clock, CommandInput in, MarketDataRepository repo, ArrayNode out) throws IOException {
+    public void executeCommand(final SimulationClock clock, final CommandInput in,
+                               final MarketDataRepository repo, final ArrayNode out)
+            throws IOException {
+
         // update clock
         clock.advanceClock(in.getTimestamp());
 

@@ -8,13 +8,13 @@ import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
-public class SimulationClock {
+public final class SimulationClock {
     private LocalDateTime lastTime = null;
     private long ticks = 0;
     private boolean ingestion = false;
 
     // advances the simulated clock based on the timestamp received
-    public void advanceClock(String timestamp) {
+    public void advanceClock(final String timestamp) {
         LocalDateTime currTime = LocalDateTime.parse(timestamp);
 
         if (lastTime != null) {
@@ -26,13 +26,13 @@ public class SimulationClock {
     }
 
     // starts automatic ingestion
-    public void startImport(String timestamp) {
+    public void startImport(final String timestamp) {
         advanceClock(timestamp);
         ingestion = true;
     }
 
     // stops automatic ingestion
-    public void stopImport(String timestamp) {
+    public void stopImport(final String timestamp) {
         advanceClock(timestamp);
         ingestion = false;
     }

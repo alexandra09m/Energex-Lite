@@ -7,10 +7,12 @@ import simulationclock.SimulationClock;
 
 import java.io.IOException;
 
-public class StopImport implements Command {
+public final class StopImport implements Command {
     @Override
-    public void executeCommand(SimulationClock clock, CommandInput in, MarketDataRepository repo,
-                               ArrayNode out) throws IOException {
+    public void executeCommand(final SimulationClock clock, final CommandInput in,
+                               final MarketDataRepository repo, final ArrayNode out)
+            throws IOException {
+
         clock.stopImport(in.getTimestamp());
     }
 }

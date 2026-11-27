@@ -14,7 +14,7 @@ public final class GridLoad extends Point {
     @JsonIgnore
     private Double reserveRequiredMwh;
 
-    GridLoad(int intervalIndex, Double quantity, Double reserveRequiredMwh) {
+    GridLoad(final int intervalIndex, final Double quantity, final Double reserveRequiredMwh) {
         super(intervalIndex);
         this.quantity = quantity;
         this.reserveRequiredMwh = reserveRequiredMwh;
@@ -22,26 +22,27 @@ public final class GridLoad extends Point {
 
     @Override
     public boolean isEmpty() {
-        if (quantity != null)
-            return false;
-        else
-            return true;
+        return quantity == null;
     }
 
     @Override
-    public String validate(Point previous) {
-        if (quantity == null)
+    public String validate(final Point previous) {
+        if (quantity == null) {
             return "Quantity is null; interval skipped.";
+        }
 
-        if (quantity < 0)
-            return "Quantity " + quantity + " is below the minimum allowed value 0; interval " +
-                    "skipped.";
+        if (quantity < 0) {
+            return "Quantity " + quantity + " is below the minimum allowed value 0; interval "
+                    + "skipped.";
+        }
 
         if (previous != null) {
             GridLoad prev = (GridLoad) previous;
-            if (Math.abs(quantity - prev.getQuantity()) > 10000)
-                return "Quantity change exceeds 10000 MW compared with the previous interval; " +
-                    "interval skipped.";
+            final double limit = 10000;
+            if (Math.abs(quantity - prev.getQuantity()) > limit) {
+                return "Quantity change exceeds 10000 MW compared with the previous interval; "
+                        + "interval skipped.";
+                }
         }
 
         // valid point

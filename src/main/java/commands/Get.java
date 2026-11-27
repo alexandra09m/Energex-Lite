@@ -17,12 +17,17 @@ import simulationclock.SimulationClock;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
-public class Get implements Command {
+public final class Get implements Command {
 
-    public void executeCommand(SimulationClock clock, CommandInput in, MarketDataRepository repo,
-                               ArrayNode out) throws IOException {
+    public void executeCommand(final SimulationClock clock, final CommandInput in,
+                               final MarketDataRepository repo, final ArrayNode out)
+            throws IOException {
+
         // update clock
         clock.advanceClock(in.getTimestamp());
 
@@ -34,6 +39,9 @@ public class Get implements Command {
         String from = null;
         String to = null;
 
+        // always a 15-minute interval
+        final long intervalMinutes = 15;
+
         if (parameters.getTarget() != null) {
             // case: has target
             if (parameters.getTarget().equals("LATEST")) {
@@ -42,9 +50,8 @@ public class Get implements Command {
                 fromLocalDateTime = LocalDateTime.parse(parameters.getTarget());
             }
 
-            // always a 15-minute interval
             if (fromLocalDateTime != null) {
-                toLocalDateTime = fromLocalDateTime.plusMinutes(15);
+                toLocalDateTime = fromLocalDateTime.plusMinutes(intervalMinutes);
 
                 from = fromLocalDateTime.toString();
                 to = toLocalDateTime.toString();
@@ -57,7 +64,8 @@ public class Get implements Command {
             toLocalDateTime = LocalDateTime.parse(to);
         }
 
-        if (parameters.getClientTier().equals("FREE") && parameters.getDataType().equals("DAM_PRICE_PREDICTION")) {
+        if (parameters.getClientTier().equals("FREE")
+                && parameters.getDataType().equals("DAM_PRICE_PREDICTION")) {
             String message = "Access denied: DAM_PRICE_PREDICTION requires PREMIUM subscription.";
 
             ErrorOutput error = new ErrorOutput(in.getCommand(), in.getTimestamp(), "ERROR", from,
@@ -74,7 +82,7 @@ public class Get implements Command {
         if (from != null && to != null) {
             LocalDateTime iter = fromLocalDateTime;
 
-            while(iter.isBefore(toLocalDateTime)) {
+            while (iter.isBefore(toLocalDateTime)) {
                 // "HH:mm"
                 String time = iter.toLocalTime().toString();
                 int intervalIndex = Point.getIndexFromString(time);
@@ -84,7 +92,7 @@ public class Get implements Command {
                 DailyDocument document = repo.getOrCreateDocument(type, day);
                 Point point = document.getPoints().get(intervalIndex - 1);
 
-                if (point.isEmpty() == false) {
+                if (!point.isEmpty()) {
                     if (!validPoints.containsKey(day)) {
                         // add key if it's a new day
                         validPoints.put(day, new ArrayList<>());
@@ -94,7 +102,7 @@ public class Get implements Command {
                     validPoints.get(day).add(point);
                 }
 
-                iter = iter.plusMinutes(15);
+                iter = iter.plusMinutes(intervalMinutes);
             }
         }
 

@@ -1,6 +1,5 @@
 package outputformat;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -13,8 +12,9 @@ public class IngestWarningOutput extends BaseOutput {
     private int intervalIndex;
     private String message;
 
-    public IngestWarningOutput(String command, String timestamp, String status, String id,
-                               String date, String interval, int intervalIndex, String message) {
+    public IngestWarningOutput(final String command, final String timestamp, final String status,
+                               final String id, final String date, final String interval,
+                               final int intervalIndex, final String message) {
         super(command, timestamp, status);
 
         this.id = id;

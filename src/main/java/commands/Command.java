@@ -8,7 +8,7 @@ import simulationclock.SimulationClock;
 import java.io.IOException;
 
 public interface Command {
-    public abstract void executeCommand(SimulationClock clock, CommandInput in,
+    void executeCommand(SimulationClock clock, CommandInput in,
                                         MarketDataRepository repo, ArrayNode out) throws
                                         IOException;
 }
